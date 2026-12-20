@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Care - Know Nature</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Plant Care</h1>
+        <p>Know Nature • Care Better • Grow Better</p>
+    </header>
+<section class="care-tips">
+    <h2>🌿 Plant Care Tips</h2>
+
+    <div class="tip-card">
+        <h3>💧 Watering</h3>
+        <p>Water your plants regularly based on their watering needs.</p>
+    </div>
+
+    <div class="tip-card">
+        <h3>☀️ Sunlight</h3>
+        <p>Keep your plants in the right amount of sunlight for healthy growth.</p>
+    </div>
+
+    <div class="tip-card">
+        <h3>🌱 Healthy Growth</h3>
+        <p>Remove dry leaves and keep the soil clean for better plant health.</p>
+    </div>
+</section>
+<section class="about-project">
+    <h2>🌿 About Plant Care</h2>
+    <p>
+        Plant Care - Know Nature helps users manage their plants
+        by tracking watering schedules, sunlight requirements,
+        and plant health status.
+    </p>
+
+    <p>
+        🌱 Simple • Smart • Nature Friendly
+    </p>
+</section>
+    <main>
+
+    <div class="dashboard">
+
+    <div class="dashboard-box">
+        <h2 id="plantCount">0</h2>
+        <p>Total Plants 🌱</p>
+    </div>
+
+    <div class="dashboard-box">
+        <h2 id="healthyCount">0</h2>
+        <p>Healthy 🟢</p>
+    </div>
+
+    <div class="dashboard-box">
+        <h2 id="waterSoonCount">0</h2>
+        <p>Water Soon 🟠</p>
+    </div>
+
+    <div class="dashboard-box">
+        <h2 id="waterNeededCount">0</h2>
+        <p>Water Needed 🔴</p>
+    </div>
+
+</div>
+        <section class="welcome">
+            <h2>🌿 Add Your Plant</h2>
+            <p>Enter your plant details below.</p>
+
+            <input type="text" id="plantName" placeholder="Enter plant name">
+            <input type="date" id="lastWatered">
+
+            <select id="water">
+                <option value="">Watering Frequency</option>
+                <option value="Daily">Daily</option>
+                <option value="Every 2 Days">Every 2 Days</option>
+                <option value="Weekly">Weekly</option>
+            </select>
+
+            <select id="sunlight">
+                <option value="">Sunlight Requirement</option>
+                <option value="Low">Low Sunlight</option>
+                <option value="Medium">Medium Sunlight</option>
+                <option value="High">High Sunlight</option>
+            </select>
+
+            <button onclick="addPlant()">➕ Add Plant</button>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="plants">
+            <h2>🌱 My Plants</h2>
+            <input type="text" id="searchPlant" placeholder="🔍 Search your plant...">
+            <div id="plantList"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+<footer>
+    <p>🌱 Plant Care - Know Nature</p>
+    <p>Care for Plants • Care for Nature 💚</p>
+</footer>
+</body>
+</html>
