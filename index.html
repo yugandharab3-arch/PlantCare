@@ -61,10 +61,11 @@
 
         .login-section {
             width: 50%;
-            padding: 55px 50px;
+            padding: 40px 50px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            overflow-y: auto;
         }
 
         .login-section h2 {
@@ -75,7 +76,7 @@
 
         .login-subtitle {
             color: #78909c;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         label {
@@ -89,7 +90,7 @@
         input {
             width: 100%;
             padding: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             border: 1px solid #d5ddd7;
             border-radius: 10px;
             font-size: 15px;
@@ -123,9 +124,27 @@
             margin-top: 15px;
         }
 
+        .signup-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .signup-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        #signupMessage {
+            min-height: 22px;
+            text-align: center;
+            color: #2e7d32;
+            margin-top: 10px;
+        }
+
         .footer-text {
             text-align: center;
-            margin-top: 25px;
+            margin-top: 20px;
             color: #90a4ae;
             font-size: 13px;
         }
@@ -180,12 +199,12 @@
 
         <form onsubmit="login(event)">
 
-            <label for="username">Username</label>
+            <label for="username">Email</label>
 
             <input
-                type="text"
+                type="email"
                 id="username"
-                placeholder="Enter your username"
+                placeholder="Enter your email"
                 required
             >
 
@@ -204,6 +223,34 @@
 
         </form>
 
+        <div class="signup-section">
+
+            <h2>Create Account</h2>
+
+            <input
+                type="text"
+                id="signupName"
+                placeholder="Enter your name"
+            >
+
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="Enter your email"
+            >
+
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create password"
+            >
+
+            <button type="button" onclick="signup()">Sign Up</button>
+
+            <p id="signupMessage"></p>
+
+        </div>
+
         <div class="footer-text">
             🌿 Smart Plant Care for a Greener Life
         </div>
@@ -214,21 +261,103 @@
 
 <script>
 
-function login(event) {
-
+async function login(event) {
     event.preventDefault();
 
-    const username = document.getElementById("username").value;
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const message = document.getElementById("message");
 
-    if (username === "yugi" && password === "1234") {
+    if (!username || !password) {
+        message.textContent = "Please enter email and password.";
+        return;
+    }
 
-        window.location.href = "plantcare.html";
+    try {
+        const response = await fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: username,
+                password: password
+            })
+        });
 
-    } else {
+        const data = await response.json();
 
-        message.textContent = "Invalid username or password!";
+        if (data.success) {
+
+            localStorage.setItem(
+                "plantCareUser",
+                JSON.stringify(data.user)
+            );
+
+            window.location.href = "plantcare.html";
+
+        } else {
+
+            message.textContent = data.message;
+
+        }
+
+    } catch (error) {
+
+        message.textContent = "Unable to connect to server.";
+        console.error(error);
+
+    }
+}
+
+
+async function signup() {
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    const message = document.getElementById("signupMessage");
+
+    if (!name || !email || !password) {
+        message.textContent = "Please fill all fields.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("http://localhost:3000/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            message.textContent = "Account created successfully!";
+
+            document.getElementById("signupName").value = "";
+            document.getElementById("signupEmail").value = "";
+            document.getElementById("signupPassword").value = "";
+
+        } else {
+
+            message.textContent = data.message;
+
+        }
+
+    } catch (error) {
+
+        message.textContent = "Unable to connect to server.";
+        console.error(error);
 
     }
 }

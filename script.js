@@ -154,3 +154,85 @@ document.getElementById("searchPlant").addEventListener("input", function () {
 });
 
 displayPlants();
+async function signup() {
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    const message = document.getElementById("signupMessage");
+
+    if (!name || !email || !password) {
+        message.textContent = "Please fill all fields.";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:3000/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            message.textContent = "Account created successfully!";
+            
+            document.getElementById("signupName").value = "";
+            document.getElementById("signupEmail").value = "";
+            document.getElementById("signupPassword").value = "";
+        } else {
+            message.textContent = data.message;
+        }
+
+    } catch (error) {
+        message.textContent = "Unable to connect to server.";
+        console.error(error);
+    }
+}
+async function login(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        alert("Please enter your email and password.");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            localStorage.setItem("plantCareUser", JSON.stringify(data.user));
+
+            alert("Login successful!");
+
+            window.location.href = "plantcare.html";
+        } else {
+            alert(data.message);
+        }
+
+    } catch (error) {
+        alert("Unable to connect to server.");
+        console.error(error);
+    }
+}
