@@ -1,0 +1,13 @@
+{
+  "name": "plantcare",
+  "version": "1.0.0",
+  "description": "Plant Care Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}
